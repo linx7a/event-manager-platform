@@ -18,7 +18,7 @@ public class LocationService {
         this.locationEntityConverter = locationEntityConverter;
     }
 
-    public List<Location> getAllLocations() {
+    public List<LocationDomain> getAllLocations() {
         var allLocationsList = locationRepository.findAll().stream()
                 .map(locationEntityConverter::toDomain)
                 .toList();
@@ -26,14 +26,14 @@ public class LocationService {
         return allLocationsList;
     }
 
-    public Location createLocation(Location location) {
+    public LocationDomain createLocation(LocationDomain location) {
         var locationEntity = locationEntityConverter.toEntity(location);
         var savedLocationEntity = locationRepository.save(locationEntity);
-        log.info("Location created with id={}", savedLocationEntity.getId());
+        log.info("LocationDomain created with id={}", savedLocationEntity.getId());
         return locationEntityConverter.toDomain(savedLocationEntity);
     }
 
-    public Location getLocationById(Long id) {
+    public LocationDomain getLocationById(Long id) {
         var locationEntity = locationRepository.findById(id).orElseThrow(
                 () -> new EntityNotFoundException("No found location by id=%s".formatted(id)));
         log.info("Found location by id={}", id);
@@ -48,7 +48,7 @@ public class LocationService {
         locationRepository.deleteById(id);
     }
 
-    public Location updateLocation(Long id, Location locationToUpdate) {
+    public LocationDomain updateLocation(Long id, LocationDomain locationToUpdate) {
         var locationEntity = locationRepository.findById(id).orElseThrow(
                 () -> new EntityNotFoundException("No found location by id=%s".formatted(id)));
 

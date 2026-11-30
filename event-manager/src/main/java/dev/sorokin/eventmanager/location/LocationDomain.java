@@ -1,6 +1,6 @@
 package dev.sorokin.eventmanager.location;
 
-public record Location(
+public record LocationDomain(
         Long id,
         String name,
         String address,
