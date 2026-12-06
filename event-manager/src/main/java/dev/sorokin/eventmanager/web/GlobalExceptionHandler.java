@@ -6,6 +6,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -51,6 +52,32 @@ public class GlobalExceptionHandler {
         log.error("Got message not readable exception={}", e.getMessage());
         var errorMessage = new ErrorMessageResponse(
                 "Request body is not readable",
+                e.getMessage(),
+                LocalDateTime.now()
+        );
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errorMessage);
+    }
+
+    @ExceptionHandler(AuthenticationException.class)
+    public ResponseEntity<ErrorMessageResponse> handleAuthorizationException(
+            AuthenticationException e
+    ) {
+        log.error("Got authorisation exception");
+        var errorMessage = new ErrorMessageResponse(
+                "Failed to authenticate",
+                e.getMessage(),
+                LocalDateTime.now()
+        );
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(errorMessage);
+    }
+
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<ErrorMessageResponse> handleIllegalArgumentException(
+            IllegalArgumentException e
+    ) {
+        log.error("Got illegal argument exception={}", e.getMessage());
+        var errorMessage = new ErrorMessageResponse(
+                "Bad request",
                 e.getMessage(),
                 LocalDateTime.now()
         );

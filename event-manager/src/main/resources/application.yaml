@@ -28,3 +28,7 @@ logging:
 springdoc:
   swagger-ui:
     path: /swagger-ui/index.html
+
+jwt:
+  lifetime: 86400000
+  secret-key: ${JWT_SECRET_KEY}
