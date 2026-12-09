@@ -19,6 +19,8 @@ import java.io.IOException;
 
 @Component
 public class JwtTokenFilter extends OncePerRequestFilter {
+    private static final String AUTHORIZATION_HEADER = "Authorization";
+    private static final String BEARER_PREFIX = "Bearer ";
     private final JwtTokensManager tokens;
     private final CustomUserDetailsService users;
     private final CustomAuthenticationEntryPoint entryPoint;
@@ -34,8 +36,8 @@ public class JwtTokenFilter extends OncePerRequestFilter {
                                     HttpServletResponse response,
                                     FilterChain filterChain
     ) throws ServletException, IOException {
-        String header = request.getHeader("Authorization");
-        if (header != null && header.startsWith("Bearer ")) {
+        String header = request.getHeader(AUTHORIZATION_HEADER);
+        if (header != null && header.startsWith(BEARER_PREFIX)) {
             try {
                 String login = tokens.getLoginFromToken(header.substring(7));
                 var user = users.loadUserByUsername(login);

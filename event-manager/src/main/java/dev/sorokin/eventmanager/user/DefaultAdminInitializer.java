@@ -9,6 +9,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class DefaultAdminInitializer implements ApplicationRunner {
+    private static final String DEFAULT_ADMIN = "admin";
     private static final Logger log = LoggerFactory.getLogger(DefaultAdminInitializer.class);
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
@@ -20,13 +21,13 @@ public class DefaultAdminInitializer implements ApplicationRunner {
 
     @Override
     public void run(ApplicationArguments args) throws Exception {
-        if (userRepository.existsByLogin("admin")) {
+        if (userRepository.existsByLogin(DEFAULT_ADMIN)) {
             return;
         }
         var hashedPassword = passwordEncoder.encode("admin");
         var admin = new UserEntity(
                 null,
-                "admin",
+                DEFAULT_ADMIN,
                 20,
                 hashedPassword,
                 UserRole.ADMIN
