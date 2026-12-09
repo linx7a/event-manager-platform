@@ -3,3 +3,5 @@ databaseChangeLog:
       file: db/changelog/changesets/0001-starter-baseline.yaml
   - include:
       file: db/changelog/changesets/0002-create-location-table.sql
+  - include:
+      file: db/changelog/changesets/0003-create-user_account-table.sql
