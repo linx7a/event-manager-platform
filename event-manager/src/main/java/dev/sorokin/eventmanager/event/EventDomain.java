@@ -1,0 +1,17 @@
+package dev.sorokin.eventmanager.event;
+
+import java.time.LocalDateTime;
+
+public record EventDomain(
+        Long id,
+        String name,
+        Long ownerId,
+        Integer maxPlaces,
+        Integer occupiedPlaces,
+        LocalDateTime date,
+        Integer cost,
+        Integer duration,
+        Long locationId,
+        EventStatus status
+) {
+}
