@@ -5,3 +5,8 @@ databaseChangeLog:
       file: db/changelog/changesets/0002-create-location-table.sql
   - include:
       file: db/changelog/changesets/0003-create-user_account-table.sql
+  - include:
+      file: db/changelog/changesets/0004-create-events-table.sql
+  - include:
+      file: db/changelog/changesets/0005-create-registrations-table.sql
+

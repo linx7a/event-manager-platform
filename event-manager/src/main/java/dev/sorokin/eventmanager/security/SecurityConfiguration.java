@@ -69,6 +69,17 @@ public class SecurityConfiguration {
                         .requestMatchers(HttpMethod.PUT, "/locations/{locationId}").hasAuthority("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/locations/{locationId}").hasAuthority("ADMIN")
 
+                        .requestMatchers(HttpMethod.GET, "/events/my").hasAuthority("USER")
+                        .requestMatchers(HttpMethod.POST, "/events/search").hasAnyAuthority("USER", "ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/events").hasAuthority("USER")
+                        .requestMatchers(HttpMethod.GET, "/events/{eventId}").hasAnyAuthority("USER", "ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/events/{eventId}").hasAnyAuthority("USER", "ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/events/{eventId}").hasAnyAuthority("USER", "ADMIN")
+
+                        .requestMatchers(HttpMethod.POST, "/events/registrations/{eventId}").hasAuthority("USER")
+                        .requestMatchers(HttpMethod.DELETE, "/events/registrations/cancel/{eventId}").hasAuthority("USER")
+                        .requestMatchers(HttpMethod.GET, "/events/registrations/my").hasAuthority("USER")
+
                         .anyRequest().authenticated())
                 .exceptionHandling(ex -> ex
                         .authenticationEntryPoint(customAuthenticationEntryPoint)
